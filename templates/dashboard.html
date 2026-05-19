@@ -1,0 +1,81 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Kimata Finance Dashboard
+{% endblock %}
+
+{% block main %}
+    <h2>Kimata Finance Portfolio Dashboard</h2>
+
+    <div class="row mb-4">
+        <div class="col-md-3">
+            <div class="card p-3">
+                <h5>Total Value</h5>
+                <strong>{{ total_value | tzs }}</strong>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3">
+                <h5>Total Invested</h5>
+                <strong>{{ total_invested | tzs }}</strong>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3">
+                <h5>Gain / Loss</h5>
+                <strong>{{ total_gain_loss | tzs }}</strong>
+                <p>{{ "%.2f"|format(total_return) }}%</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="card p-3">
+                <h5>Expected Dividends</h5>
+                <strong>{{ total_dividends | tzs }}</strong>
+            </div>
+        </div>
+    </div>
+
+    <h3>My Holdings</h3>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Symbol</th>
+                <th>Company</th>
+                <th>Shares</th>
+                <th>Buy Price</th>
+                <th>Current Price</th>
+                <th>Value</th>
+                <th>Gain/Loss</th>
+                <th>Return</th>
+                <th>Dividend Estimate</th>
+                <th>Analysis</th>
+                <th>Remove</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for stock in portfolio %}
+                <tr>
+                    <td>{{ stock.symbol }}</td>
+                    <td>{{ stock.name }}</td>
+                    <td>{{ stock.shares }}</td>
+                    <td>{{ stock.average_buy_price | tzs }}</td>
+                    <td>{{ stock.current_price | tzs }}</td>
+                    <td>{{ stock.current_value | tzs }}</td>
+                    <td>{{ stock.gain_loss | tzs }}</td>
+                    <td>{{ "%.2f"|format(stock.return_percent) }}%</td>
+                    <td>{{ stock.expected_dividend | tzs }}</td>
+                    <td><a class="btn btn-sm btn-primary" href="/analysis/{{ stock.symbol }}">Analyze</a></td>
+                    <td>
+                        <form action="/delete/{{ stock.id }}" method="post">
+                            <button class="btn btn-sm btn-danger" type="submit">Delete</button>
+                        </form>
+                    </td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <a class="btn btn-success" href="/add">Add Holding</a>
+    <a class="btn btn-secondary" href="/assets">View Assets</a>
+{% endblock %}

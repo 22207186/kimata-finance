@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.flaskenv
+.env
+instance/
+.flask_session/
+static/uploads/

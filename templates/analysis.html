@@ -1,0 +1,63 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Analysis
+{% endblock %}
+
+{% block main %}
+    <h2>{{ asset.name }} ({{ asset.symbol }})</h2>
+    <p><strong>Sector:</strong> {{ asset.sector }}</p>
+    <p><strong>Current Price:</strong> {{ asset.current_price | tzs }}</p>
+    <p><strong>Investment Score:</strong> {{ score }}/100 - {{ label }}</p>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>Indicator</th>
+                <th>Value</th>
+                <th>AI-style Explanation</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td>P/E Ratio</td>
+                <td>{{ asset.pe_ratio }}</td>
+                <td>{{ explanations.pe_ratio }}</td>
+            </tr>
+            <tr>
+                <td>P/B Ratio</td>
+                <td>{{ asset.pb_ratio }}</td>
+                <td>{{ explanations.pb_ratio }}</td>
+            </tr>
+            <tr>
+                <td>Dividend Yield</td>
+                <td>{{ asset.dividend_yield }}%</td>
+                <td>{{ explanations.dividend_yield }}</td>
+            </tr>
+            <tr>
+                <td>ROE</td>
+                <td>{{ asset.roe }}%</td>
+                <td>{{ explanations.roe }}</td>
+            </tr>
+            <tr>
+                <td>Profit Margin</td>
+                <td>{{ asset.profit_margin }}%</td>
+                <td>{{ explanations.profit_margin }}</td>
+            </tr>
+            <tr>
+                <td>Revenue Growth</td>
+                <td>{{ asset.revenue_growth }}%</td>
+                <td>{{ explanations.revenue_growth }}</td>
+            </tr>
+            <tr>
+                <td>Debt Ratio</td>
+                <td>{{ asset.debt_ratio }}%</td>
+                <td>{{ explanations.debt_ratio }}</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p><strong>Note:</strong> This analysis is educational. It does not tell the user to buy or sell.</p>
+
+    <a class="btn btn-secondary" href="/assets">Back to Assets</a>
+{% endblock %}

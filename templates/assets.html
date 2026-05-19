@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+
+{% block title %}
+    Market Assets
+{% endblock %}
+
+{% block main %}
+    <h2>Kimata Finance Market Assets</h2>
+
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>Symbol</th>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Sector</th>
+                <th>Price</th>
+                <th>Dividend</th>
+                <th>P/E</th>
+                <th>ROE</th>
+                <th>Dividend Yield</th>
+                <th>Analysis</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for asset in assets %}
+                <tr>
+                    <td>{{ asset.symbol }}</td>
+                    <td>{{ asset.name }}</td>
+                    <td>{{ asset.asset_type }}</td>
+                    <td>{{ asset.sector }}</td>
+                    <td>{{ asset.current_price | tzs }}</td>
+                    <td>{{ asset.dividend_per_share | tzs }}</td>
+                    <td>{{ asset.pe_ratio }}</td>
+                    <td>{{ asset.roe }}%</td>
+                    <td>{{ asset.dividend_yield }}%</td>
+                    <td><a class="btn btn-sm btn-primary" href="/analysis/{{ asset.symbol }}">Analyze</a></td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% endblock %}
